@@ -7,16 +7,16 @@ import '../../domain/entities/conversation_context.dart';
 import '../../domain/entities/reply_option.dart';
 import '../../domain/repositories/reply_repository.dart';
 import '../services/accessibility_service.dart';
-import '../services/openai_api_service.dart';
+import '../services/gemini_api_service.dart';
 
 class ReplyRepositoryImpl implements ReplyRepository {
   final NetworkInfo networkInfo;
-  final OpenAIApiService openAIApiService;
+  final GeminiApiService geminiApiService;
   final AccessibilityService accessibilityService;
 
   ReplyRepositoryImpl({
     required this.networkInfo,
-    required this.openAIApiService,
+    required this.geminiApiService,
     required this.accessibilityService,
   });
 
@@ -41,7 +41,7 @@ class ReplyRepositoryImpl implements ReplyRepository {
   ) async {
     if (await networkInfo.isConnected) {
       try {
-        final replyOptions = await openAIApiService.generateReplies(context, tone);
+        final replyOptions = await geminiApiService.generateReplies(context, tone);
         return Right(replyOptions);
       } on ServerException catch (e) {
         return Left(ServerFailure(message: e.message));

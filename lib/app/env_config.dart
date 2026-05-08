@@ -5,7 +5,7 @@ class EnvConfig {
     await dotenv.load(fileName: ".env");
   }
 
-  static String get openAIApiKey => _get('OPENAI_API_KEY');
+  static String get geminiApiKey => _get('GEMINI_API_KEY');
 
   static String _get(String name) {
     final value = dotenv.env[name];
